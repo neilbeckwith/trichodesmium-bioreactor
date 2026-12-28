@@ -56,6 +56,11 @@
   .eq{background:#f4f9f7;border:1px solid var(--line);border-left:4px solid var(--accent-deep);border-radius:8px;padding:10px 14px;font-family:Georgia,serif;overflow-x:auto;white-space:normal;overflow-wrap:anywhere;margin:8px 0;max-width:100%}
   details{margin:8px 0}
   summary{cursor:pointer;font-weight:600}
+  .text-dropdown{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:rgba(255,255,255,.82);margin:10px 0}
+  .text-dropdown>summary{color:var(--accent-deep);min-height:24px}
+  .text-dropdown>p{margin:8px 0 4px}
+  header .text-dropdown{max-width:72em}
+  .disclaimer-dropdown{max-width:72em}
   .refs{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
   .refs p{margin:0 0 8px;padding-left:1.4em;text-indent:-1.4em}
   footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
@@ -81,13 +86,19 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
 <header>
   <p class="kicker">Marine microbiology · Nitrogen fixation</p>
   <h1><i>Trichodesmium</i> Bioreactor Simulator</h1>
-  <p class="sub">An illustrative, interactive model of a seawater flat-panel photobioreactor growing
+  <details class="text-dropdown">
+    <summary>About this simulator</summary>
+    <p class="sub">An illustrative, interactive model of a seawater flat-panel photobioreactor growing
   <i>Trichodesmium erythraeum</i> IMS101, a marine filamentous cyanobacterium. Trichodesmium fixes
   dinitrogen gas (N<sub>2</sub>) into bioavailable nitrogen, forms free trichomes and colonies called
   puffs and tufts, and grows slowly in warm, sunlit, nutrient-poor seawater (Bergman et al., 2013;
   Capone et al., 1997). Move the sliders and watch the culture, the outputs, and the light-response curve respond.</p>
-  <p class="disclaimer"><b>Educational model only.</b> The simulator shows how variables interact.
+  </details>
+  <details class="text-dropdown disclaimer-dropdown">
+    <summary>Educational model and design limits</summary>
+    <p class="disclaimer"><b>Educational model only.</b> The simulator shows how variables interact.
   Reactor design and operation require strain-specific pilot data, seawater handling, and professional engineering review.</p>
+  </details>
   <a class="quizlink" href="quiz.html">Take the quiz</a>
 </header>
 
@@ -109,40 +120,55 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
   <section class="card full" aria-label="Light response chart">
     <h2>Productivity against incident light</h2>
     <canvas id="chart" width="1080" height="420" role="img" aria-label="Light response chart: growth rate against light intensity, showing saturation. The modelled values are given as text in the outputs panel.">Light response chart. Modelled values are given as text.</canvas>
-    <p class="sub" id="chartNote"></p>
+    <details class="text-dropdown">
+      <summary>Reading the light-response curve</summary>
+      <p class="sub" id="chartNote"></p>
+    </details>
   </section>
 
   <section class="card full" aria-label="Model">
     <h2>The model, stated plainly</h2>
-    <p>Limitation is <b>multiplicative</b>: each variable contributes a factor between 0 and 1, and the
+    <details class="text-dropdown">
+      <summary>Multiplicative limitation</summary>
+      <p>Limitation is <b>multiplicative</b>: each variable contributes a factor between 0 and 1, and the
     factors multiply. A single factor near zero throttles the whole culture. The limiting factor readout
     names the smallest factor. Iron and phosphorus receive separate factors because field and culture
     studies show iron limitation, phosphorus limitation, and iron-phosphorus co-limitation in
     Trichodesmium populations (Mills et al., 2004; Held et al., 2020).</p>
+    </details>
     <div class="eq">μ = μ<sub>max</sub> · f<sub>light</sub> · f<sub>T</sub> · f<sub>salinity</sub> · f<sub>pH</sub> · f<sub>DIC</sub> · f<sub>N</sub> · f<sub>P</sub> · f<sub>Fe</sub> · f<sub>mixing</sub></div>
-    <p><b>Nitrogen supply</b> combines two routes. Diazotrophy supplies nitrogen from N<sub>2</sub> gas
+    <details class="text-dropdown">
+      <summary>Nitrogen supply routes</summary>
+      <p><b>Nitrogen supply</b> combines two routes. Diazotrophy supplies nitrogen from N<sub>2</sub> gas
     through nitrogenase, an iron-rich enzyme. Supplied ammonium or nitrate supplies nitrogen directly and
     reduces nitrogenase activity. The growth factor takes the stronger route, and the nitrogen fixation
     output scales with the diazotrophic share of nitrogen supply. The route equations use illustrative
     half-saturation and inhibition constants, labelled in the parameter list.</p>
+    </details>
     <div class="eq">f<sub>fix</sub> = 0.92 / (1 + DIN / 2 µmol L<sup>−1</sup>),&nbsp; f<sub>DIN</sub> = DIN / (5 + DIN),&nbsp; f<sub>N</sub> = max(f<sub>fix</sub>, f<sub>DIN</sub>)</div>
-    <p><b>Nitrogen fixation outputs</b> carry three denominators. Daily-average fixation per volume derives
+    <details class="text-dropdown">
+      <summary>Nitrogen fixation denominators and timing</summary>
+      <p><b>Nitrogen fixation outputs</b> carry three denominators. Daily-average fixation per volume derives
     from gross carbon production through the biomass carbon-to-nitrogen ratio. Per-area fixation multiplies
     by reactor volume under one square metre. Per-biomass fixation divides by biomass concentration.
     Instantaneous fixation applies a time-of-day factor and a dissolved oxygen factor to the daily average:
     Finzi-Hart et al. (2009) measured maximal carbon fixation in the morning and maximal nitrogen fixation
     in the afternoon in IMS101, and oxygen inhibits nitrogenase (Bergman et al., 2013). Growth uses the
     daily-average nitrogen route; the instantaneous tile shows the selected hour.</p>
+    </details>
     <div class="eq">N<sub>fix</sub> (mg N L<sup>−1</sup> d<sup>−1</sup>) = gross production × 0.45 ÷ 12 × 14 ÷ 6.9 × diazotrophic share × 1000</div>
     <div class="eq">N<sub>fix,area</sub> = N<sub>fix</sub> × depth (m) × 1000 L m<sup>−3</sup>;&nbsp; N<sub>fix,biomass</sub> = N<sub>fix</sub> ÷ X (g L<sup>−1</sup>)</div>
     <div class="eq">f<sub>diel</sub>(h) = [0.15 + 0.85·e<sup>−((h−15)/4)<sup>2</sup></sup>] ÷ 0.45,&nbsp; f<sub>O2</sub> = (1 + (100/150)<sup>2</sup>) ÷ (1 + (O<sub>2</sub>/150)<sup>2</sup>),&nbsp; N<sub>fix,now</sub> = N<sub>fix</sub> ÷ 24 × f<sub>diel</sub> × f<sub>O2</sub></div>
     <p>The diel curve peaks at 15:00 with a low night floor, normalised so the daily mean equals 1
     (illustrative shape anchored on the afternoon maximum in Finzi-Hart et al., 2009). The oxygen factor
     equals 1 at 100% saturation and falls as dissolved oxygen rises (illustrative inhibition scale).</p>
-    <p><b>Light, with saturation and photoinhibition</b> (Platt et al., 1980), evaluated layer by layer
+    <details class="text-dropdown">
+      <summary>Light saturation and photoinhibition</summary>
+      <p><b>Light, with saturation and photoinhibition</b> (Platt et al., 1980), evaluated layer by layer
     through the culture and averaged over the light path. Breitbarth et al. (2007) measured carbon-specific
     growth rising to an irradiance near 180 µmol photons m<sup>−2</sup> s<sup>−1</sup>, a plateau near
     0.26 d<sup>−1</sup>, and light inhibition beginning near 1100 µmol photons m<sup>−2</sup> s<sup>−1</sup>.</p>
+    </details>
     <div class="eq">f<sub>light</sub> ∝ mean<sub>z</sub>(1 − e<sup>−I(z)/I<sub>k</sub></sup>) · e<sup>−I<sub>0</sub>/I<sub>inh</sub></sup>,&nbsp; I<sub>k</sub> = 120, I<sub>inh</sub> = 1600 µmol photons m<sup>−2</sup> s<sup>−1</sup> (normalised so the dilute-culture peak equals 1)</div>
     <p><b>Self-shading</b> follows Beer–Lambert attenuation through the biomass. Colonies shade interior
     trichomes further; the attenuation coefficient folds colony shading into one illustrative value.</p>
@@ -151,7 +177,9 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
     Trichodesmium also accesses dissolved organic phosphorus through alkaline phosphatase and related
     pathways (Dyhrman et al., 2006); the phosphorus slider represents bioavailable phosphorus from all routes combined.</p>
     <div class="eq">f<sub>S</sub> = S / (K<sub>S</sub> + S)</div>
-    <p><b>Temperature</b> follows an asymmetric Gaussian optimum curve centred on 27 °C. Breitbarth et al.
+    <details class="text-dropdown">
+      <summary>Temperature, salinity, and mixing curves</summary>
+      <p><b>Temperature</b> follows an asymmetric Gaussian optimum curve centred on 27 °C. Breitbarth et al.
     (2007) measured acclimated growth from 20 to 34 °C, with maximum growth and nitrogen fixation between
     24 and 30 °C. Jiang et al. (2018) measured an optimum near 27 °C under iron-replete conditions and
     near 32 °C under iron limitation, with survival ending at 35 °C in both treatments; the single curve
@@ -160,14 +188,18 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
     30–37 parts per thousand (ppt) and an 83% decline at 43 ppt. <b>Mixing</b> follows a gentle optimum:
     circulation keeps colonies suspended and renews nutrient boundary layers, while strong shear breaks
     trichomes and colonies. The mixing curve is an illustrative engineering assumption.</p>
-    <p>The reactor runs as a chemostat: at steady state the culture-average growth rate equals the dilution
+    </details>
+    <details class="text-dropdown">
+      <summary>Chemostat operation and practical limits</summary>
+      <p>The reactor runs as a chemostat: at steady state the culture-average growth rate equals the dilution
     rate plus a small maintenance loss (0.01 d<sup>−1</sup>, illustrative), and biomass concentration takes
     the value that makes the balance hold. Dilution beyond growth capacity washes the culture out.
     Biomass is capped at 0.6 g L<sup>−1</sup> (illustrative colony, gas-transfer, and harvesting limit).
     Nutrient sliders are concentrations experienced by cells, held by the feed; nutrient drawdown inside
     the reactor sits outside the model. Slow growth, fragile colonies, seawater corrosion, grazers, and
     contaminating microbes set the practical harvesting constraints.</p>
-    <details>
+    </details>
+    <details class="text-dropdown">
       <summary>Parameter values and where they come from</summary>
       <ul>
         <li>μ<sub>max</sub> = 0.34 d<sup>−1</sup>. Boatman et al. (2018) measured balanced diazotrophic
@@ -197,6 +229,8 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
 
   <section class="card full" aria-label="Sources">
     <h2>Sources</h2>
+    <details class="text-dropdown">
+      <summary>Source list</summary>
     <div class="refs">
       <p>Bergman, B., Sandh, G., Lin, S., Larsson, J., &amp; Carpenter, E. J. (2013). <i>Trichodesmium</i>: A widespread marine cyanobacterium with unusual nitrogen fixation properties. <i>FEMS Microbiology Reviews, 37</i>(2), 286–305. https://doi.org/10.1111/j.1574-6976.2012.00352.x</p>
       <p>Boatman, T. G., Davey, P. A., Lawson, T., &amp; Geider, R. J. (2018). The physiological cost of diazotrophy for <i>Trichodesmium erythraeum</i> IMS101. <i>PLoS ONE, 13</i>(4), e0195638. https://doi.org/10.1371/journal.pone.0195638</p>
@@ -213,15 +247,17 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
       <p>Pfreundt, U., et al. (2016). Trimethylated homoserine functions as the major compatible solute in the globally significant oceanic cyanobacterium <i>Trichodesmium</i>. <i>Proceedings of the National Academy of Sciences, 113</i>(47), 13106–13111. https://doi.org/10.1073/pnas.1611666113</p>
       <p>Platt, T., Gallegos, C. L., &amp; Harrison, W. G. (1980). Photoinhibition of photosynthesis in natural assemblages of marine phytoplankton. <i>Journal of Marine Research, 38</i>(4), 687–701.</p>
     </div>
+    </details>
   </section>
 </main>
 
-<footer>Illustrative educational model. Parameter values combine published measurements for
-<i>Trichodesmium erythraeum</i> IMS101 with clearly labelled assumptions, as detailed above. AI training and text and data mining require prior written permission from Neil Beckwith.</footer>
+<footer><p>Illustrative educational model. Parameter values combine published measurements for
+<i>Trichodesmium erythraeum</i> IMS101 with clearly labelled assumptions, as detailed above.</p>
+<p>AI training and text and data mining require prior written permission from Neil Beckwith.</p></footer>
 
 <script>
 "use strict";
-/* Trichodesmium Bioreactor build 2026-12-27.2 */
+/* Trichodesmium Bioreactor build 2026-12-27.3 */
 /* ---------- Model (pure functions, also exercised by the headless checks) ---------- */
 var PARAMS = {
   muMax: 0.34,         // d-1 diazotrophic growth, Boatman et al. (2018)
@@ -474,7 +510,7 @@ function update(){
     wash.style.display = "block";
     wash.textContent = "Washout warning: dilution plus maintenance (" + fmt(r.target,2) +
       " d⁻¹) exceeds the best growth rate at any density (" + fmt(r.muBest,2) +
-      " d⁻¹). The culture is being flushed out faster than it can grow. Lower the dilution rate or relieve the limiting factor.";
+      " d⁻¹), so the culture is being flushed out faster than it can grow. Lower the dilution rate or relieve the limiting factor.";
   } else wash.style.display = "none";
   document.getElementById("limiting").innerHTML =
     "<b>Limiting factor: " + r.limitingName + "</b> at " + pct(r.limitingFactor) +

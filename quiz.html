@@ -261,6 +261,9 @@
         color: var(--muted);
         font-size: 0.88rem;
       }
+      .text-dropdown{border:1px solid var(--line,#cfdfda);border-radius:8px;padding:8px 12px;margin:10px 0;background:rgba(255,255,255,.82)}
+      .text-dropdown>summary{cursor:pointer;font-weight:650;color:var(--accent-deep,#0b5a53);min-height:24px}
+      .text-dropdown>p{margin:8px 0 4px}
     </style>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style id="wcag-a11y">/* WCAG 2.2 AA shared fixes 2026-12-24: visible focus, skip link, 24px targets, reduced motion */
@@ -281,7 +284,10 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
         <a class="backlink" href="https://neilbeckwith.github.io/trichodesmium-bioreactor/">Trichodesmium bioreactor simulator</a>
         <p class="over">Marine microbiology · Nitrogen fixation</p>
         <h1><i>Trichodesmium</i> Bioreactor Quiz</h1>
-        <p class="lede">Choose Light or Heavy. Each level has ten questions on growing Trichodesmium erythraeum IMS101, with explanations and sources. Numbers tied to slider settings describe the simulator defaults, labelled in each question.</p>
+        <details class="text-dropdown">
+          <summary>About this quiz</summary>
+          <p class="lede">Choose Light or Heavy. Each level has ten questions on growing Trichodesmium erythraeum IMS101, with explanations and sources. Numbers tied to slider settings describe the simulator defaults, labelled in each question.</p>
+        </details>
       </header>
 
       <!-- Status bar (quiz + results) -->
@@ -298,7 +304,10 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
       <!-- Intro -->
       <section class="card intro" id="introCard">
         <h2 class="question" style="margin-bottom:6px;">How it works</h2>
-        <p style="margin:0; color:var(--muted);">One question at a time. Pick an answer and you get the result right away, with a short explanation and the source behind it. The answer order changes every time you play. Questions arrive one at a time from the shared quiz gateway, grading uses server session state, and the first pick locks.</p>
+        <details class="text-dropdown">
+          <summary>How the quiz runs</summary>
+          <p style="margin:0; color:var(--muted);">One question at a time. Pick an answer and you get the result right away, with a short explanation and the source behind it. The answer order changes every time you play. Questions arrive one at a time from the shared quiz gateway, grading uses server session state, and the first pick locks.</p>
+        </details>
         <div class="intro-meta">
           <span>10 questions</span>
           <span>4 choices each</span>
@@ -347,8 +356,11 @@ a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
 
     <footer>
       <p>Companion to <a href="https://neilbeckwith.github.io/trichodesmium-bioreactor/">Trichodesmium Bioreactor Simulator</a>, the interactive simulator this quiz is drawn from. Numbers tied to slider settings describe the simulator defaults, labelled in each question, and they change when the sliders move.</p>
-      <p>Sources: Bergman et al. (2013); Boatman et al. (2018); Breitbarth et al. (2007); Capone et al. (1997); Dyhrman et al. (2006); Finzi-Hart et al. (2009); Held et al. (2020); Jiang et al. (2018); Mills et al. (2004); Monod (1949); Pfreundt et al. (2016); Platt et al. (1980).</p>
-          <p>Trichodesmium Bioreactor Quiz build 2026-12-27.2. Answer options are shuffled each time you play.</p>
+      <details class="text-dropdown">
+        <summary>Source list</summary>
+        <p>Sources: Bergman et al. (2013); Boatman et al. (2018); Breitbarth et al. (2007); Capone et al. (1997); Dyhrman et al. (2006); Finzi-Hart et al. (2009); Held et al. (2020); Jiang et al. (2018); Mills et al. (2004); Monod (1949); Pfreundt et al. (2016); Platt et al. (1980).</p>
+      </details>
+          <p>Trichodesmium Bioreactor Quiz build 2026-12-27.3. Answer options are shuffled each time you play.</p>
     </footer>
 
     <script>
